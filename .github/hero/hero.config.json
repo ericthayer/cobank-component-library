@@ -1,0 +1,49 @@
+{
+  "name": "cobank-design-system",
+  "layout": "split",
+  "ratio": "cover",
+  "split": 53,
+  "headlineScale": 0.86,
+  "logo": "src/public/forward-together/assets/cobank-logo.svg",
+  "logoDark": ".github/hero/cobank-logo-white.svg",
+  "wordmark": "Design System",
+  "headline": ["Human at heart.", "Forward by", "*design.*"],
+  "descriptor": ["One shared language.", "A world of possibility."],
+  "alt": "CoBank Design System. Human at heart. Forward by design. An agricultural specialist and a farmer talk beside green crop fields and grain silos.",
+  "visual": {
+    "type": "art",
+    "src": ".github/hero/art-light.webp",
+    "srcDark": ".github/hero/art-dark.webp",
+    "position": "100% 50%",
+    "fade": "none"
+  },
+  "background": "solid",
+  "grain": 0,
+  "font": {
+    "family": "DM Sans",
+    "src": "src/public/forward-together/assets/dm-sans-medium.ttf"
+  },
+  "themes": {
+    "light": {
+      "bg": "#ffffff",
+      "panel": "#ffffff",
+      "fg": "#102b3f",
+      "muted": "#536675",
+      "accent": "#126c62"
+    },
+    "dark": {
+      "bg": "#061d38",
+      "panel": "#061d38",
+      "fg": "#ffffff",
+      "muted": "#dfebf1",
+      "accent": "#b6e96b"
+    }
+  },
+  "output": {
+    "dir": ".github/hero",
+    "basename": "cobank-hero",
+    "formats": ["webp"],
+    "social": true,
+    "socialTheme": "dark"
+  }
+}
