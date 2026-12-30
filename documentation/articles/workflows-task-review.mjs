@@ -1,0 +1,5 @@
+export default [
+  ['Set up the task', '<p>Give a participant a realistic sample document. Ask them to find where to send it and explain what they expect to happen afterward. Keep identifying member information out of the example.</p>'],
+  ['Run the walkthrough', '<ol><li>Let the participant read the request in their own words. Record the first action they attempt.</li><li>Introduce a recoverable problem, such as the wrong file format. Watch whether they can fix it without starting over.</li><li>After confirmation, ask who acts next. Record their answer before explaining the intended flow.</li></ol>'],
+  ['Record the decision', '<div class="specimen"><small>Example review note</small><strong>Keep the receipt on screen.</strong><p>The participant looked for the file name after uploading. Add it to the receipt and repeat the task with a different document.</p></div><p>Assign the follow-up to one person. Keep the observation, proposed change and retest together so the next reviewer can trace the decision.</p>']
+];
