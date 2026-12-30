@@ -2,7 +2,7 @@
   "name": "cobank-design-system",
   "layout": "split",
   "ratio": "cover",
-  "split": 57,
+  "split": 53,
   "headlineScale": 0.86,
   "logo": "src/public/forward-together/assets/cobank-logo.svg",
   "logoDark": ".github/hero/cobank-logo-white.svg",
@@ -12,9 +12,10 @@
   "alt": "CoBank Design System. Human at heart. Forward by design. An agricultural specialist and a farmer talk beside green crop fields and grain silos.",
   "visual": {
     "type": "art",
-    "src": "src/public/forward-together/assets/agricultural-frontier.webp",
+    "src": ".github/hero/art-light.webp",
+    "srcDark": ".github/hero/art-dark.webp",
     "position": "100% 50%",
-    "fade": "soft"
+    "fade": "none"
   },
   "background": "solid",
   "grain": 0,
