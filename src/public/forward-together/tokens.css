@@ -9,7 +9,7 @@
   --green: #b6e96b;
   --sans: DM,Arial,sans-serif;
   --gutter: clamp(24px,5.5vw,88px);
-  --focus: #2b9ebd;
-  --control-line: #8098a5;
+  --focus: #258cab;
+  --control-line: #748b99;
   --danger: #9b3529;
 }
