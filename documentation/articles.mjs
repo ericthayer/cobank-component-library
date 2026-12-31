@@ -11,6 +11,15 @@ import resources from './articles/resources.mjs';
 import resourcesDesigners from './articles/resources-designers.mjs';
 import resourcesDevelopers from './articles/resources-developers.mjs';
 import resourcesContent from './articles/resources-content.mjs';
+import foundationsTokens from './articles/foundations-tokens.mjs';
+import foundationsAccessibility from './articles/foundations-accessibility.mjs';
+import componentsSelect from './articles/components-select.mjs';
+import componentsCheckboxesAndRadios from './articles/components-checkboxes-and-radios.mjs';
+import componentsAlerts from './articles/components-alerts.mjs';
+import componentsDialog from './articles/components-dialog.mjs';
+import componentsStatusChips from './articles/components-status-chips.mjs';
+import componentsCards from './articles/components-cards.mjs';
+import componentsFormWithRecovery from './articles/components-form-with-recovery.mjs';
 
 export const articles = {
   '/foundations/': foundations,
@@ -24,5 +33,14 @@ export const articles = {
   '/resources/': resources,
   '/resources/designers/': resourcesDesigners,
   '/resources/developers/': resourcesDevelopers,
-  '/resources/content/': resourcesContent
+  '/resources/content/': resourcesContent,
+  '/foundations/tokens/': foundationsTokens,
+  '/foundations/accessibility/': foundationsAccessibility,
+  '/components/select/': componentsSelect,
+  '/components/checkboxes-and-radios/': componentsCheckboxesAndRadios,
+  '/components/alerts/': componentsAlerts,
+  '/components/dialog/': componentsDialog,
+  '/components/status-chips/': componentsStatusChips,
+  '/components/cards/': componentsCards,
+  '/components/form-with-recovery/': componentsFormWithRecovery
 };
