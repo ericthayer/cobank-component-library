@@ -1,5 +1,6 @@
 import { guidePages } from '../src/public/forward-together/guide-catalog.mjs';
 import { articles } from './articles.mjs';
+import { examples } from '../src/public/forward-together/examples/index.mjs';
 
 const assetRoot = '/forward-together/assets/';
 const hubs = guidePages.filter(page => page.href.split('/').filter(Boolean).length === 1);
@@ -34,27 +35,30 @@ function exampleSource(code) {
   return `<details class="guide-example-source"><summary>View HTML</summary>${codeSample(code, 'HTML')}</details>`;
 }
 
-const buttonMarkup = '<button type="button">Save draft</button>\n<p role="status"></p>';
-const disabledMarkup = '<button type="button" disabled>Send request</button>\n<p>Add a document before sending the request.</p>';
-const fieldMarkup = '<label for="workspace">Workspace name</label>\n<input id="workspace" name="workspace" required\n       maxlength="60" aria-describedby="name-hint">\n<p id="name-hint">Use a name your team will recognize.</p>';
+function demo(name) {
+  const { markup } = examples.get(name);
+  return `<div class="guide-demo" data-example="${name}">${markup}</div>${exampleSource(markup)}`;
+}
 
-const examples = {
+const exampleCode = name => codeSample(examples.get(name).markup, 'HTML');
+
+const blocks = {
   children: page => `<div class="guide-cards">${members(page).map(child =>
     `<a href="${child.href}"><strong>${child.title}</strong><span aria-hidden="true">↗</span><p>${child.description}</p></a>`).join('')}</div>`,
   palette: () => `<div class="palette-grid">${[
     ['Midnight', '#102B3F'], ['Evergreen', '#126C62'], ['Growth', '#B6E96B'], ['Cloud', '#F3F7F9']
   ].map(([name, value]) => `<div><i style="background:${value}"></i><strong>${name}</strong><code>${value}</code></div>`).join('')}</div>`,
   'spacing-code': () => codeSample('.task-group {\n  display: grid;\n  gap: clamp(1rem, 2vw, 2rem);\n  max-inline-size: 65ch;\n}', 'CSS'),
-  'button-demo': () => `<div class="guide-demo"><button type="button" class="button" data-draft>Save draft</button><p role="status" data-draft-status>Try saving a sample draft.</p></div>${exampleSource(buttonMarkup)}`,
-  'button-disabled': () => `<div class="guide-demo"><button type="button" class="button" disabled>Send request</button><p>Add a document before sending the request.</p></div>${exampleSource(disabledMarkup)}`,
-  'field-demo': () => `<p>Check an empty name to see the error, then enter a name and check again.</p><form class="guide-demo" data-field-example novalidate>${fieldMarkup}<button class="button" type="submit">Check name</button><p role="status" id="field-status"></p></form>${exampleSource(fieldMarkup)}`,
-  'button-code': () => codeSample(buttonMarkup, 'HTML'),
-  'field-code': () => codeSample(fieldMarkup, 'HTML')
+  'button-demo': () => demo('button-draft'),
+  'button-disabled': () => demo('button-disabled'),
+  'field-demo': () => `<p>Check an empty name to see the error, then enter a name and check again.</p>${demo('text-field')}`,
+  'button-code': () => exampleCode('button-draft'),
+  'field-code': () => exampleCode('text-field')
 };
 
 function renderSection(page, [title, body]) {
   const id = anchorId(title);
-  return `<section class="guide-section" aria-labelledby="${id}"><h2 id="${id}">${title}</h2>${examples[body] ? examples[body](page) : body}</section>`;
+  return `<section class="guide-section" aria-labelledby="${id}"><h2 id="${id}">${title}</h2>${blocks[body] ? blocks[body](page) : body}</section>`;
 }
 
 export function renderComponentTabs(page, sections) {
@@ -77,7 +81,7 @@ export function renderGuide(page) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${page.title} | CoBank Design System</title><meta name="description" content="${page.description}">
-<link rel="icon" href="${assetRoot}favicon.svg"><link rel="stylesheet" href="/forward-together/styles.css">
+<link rel="icon" href="${assetRoot}favicon.svg"><link rel="stylesheet" href="/forward-together/tokens.css"><link rel="stylesheet" href="/forward-together/styles.css">
 <link rel="stylesheet" href="/forward-together/documentation.css"><script type="module" src="/forward-together/documentation.mjs"></script>
 ${tabbed ? '<script type="module" src="/forward-together/guide-tabs.mjs"></script>' : ''}</head>
 <body class="guide-page"><a class="skip-link" href="#main">Skip to content</a>

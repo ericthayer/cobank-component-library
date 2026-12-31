@@ -1,0 +1,9 @@
+export default [
+  ['Interactive example', 'button-demo', 'examples'],
+  ['Disabled state', 'button-disabled', 'examples'],
+  ['Native markup', 'button-code', 'code'],
+  ['Implementation contract', '<dl><dt>Element and type</dt><dd>Use a native <code>button</code>. Set <code>type="button"</code> for an action handled in script and <code>type="submit"</code> for form submission.</dd><dt>Disabled state</dt><dd>The native <code>disabled</code> attribute prevents activation and removes the button from the tab sequence.</dd><dt>Completion feedback</dt><dd>Update a nearby <code>role="status"</code> region after the action completes.</dd></dl><p>For product-specific imports and props, check the <a href="https://state-of-agrikit.netlify.app/deck/">Agrikit reference</a> and the package version your project uses.</p>', 'code'],
+  ['Usage', '<p>Lead with a verb and include the object when there is room for doubt. “Save draft” and “Send request” are different commitments. Give the action that advances the current task the strongest visual emphasis.</p><p>Use a link for navigation to another page. A button is appropriate when someone changes the current state, opens a dialog or submits a form.</p>', 'usage'],
+  ['Keyboard and feedback', '<p>Tab to the example and press Space or Enter. Focus stays on the button and the status announces the result. A production save should confirm success only after the write succeeds and preserve entered data when it fails.</p><p>Keep the focus indicator visible. When an action is unavailable, put the reason in visible text near the control so people can find it without focusing the button.</p>', 'usage'],
+  ['Documentation history', '<p>The initial guide introduced the save-draft example and native button markup. The tabbed edition adds the disabled example and documents the native behavior separately from design guidance.</p>', 'changelog']
+];
