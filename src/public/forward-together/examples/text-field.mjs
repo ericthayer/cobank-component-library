@@ -1,10 +1,14 @@
 export const name = 'text-field';
 
+export const intro = 'Check an empty name to see the error, then enter a name and check again.';
+
 export const markup = `<form novalidate>
-  <label for="workspace">Workspace name</label>
-  <input id="workspace" name="workspace" required
-         maxlength="60" aria-describedby="name-hint">
-  <p id="name-hint">Use a name your team will recognize.</p>
+  <div class="field">
+    <label for="workspace">Workspace name</label>
+    <input id="workspace" name="workspace" required
+           maxlength="60" aria-describedby="name-hint">
+    <p id="name-hint">Use a name your team will recognize.</p>
+  </div>
   <button class="button" type="submit">Check name</button>
   <p role="status" id="field-status"></p>
 </form>`;

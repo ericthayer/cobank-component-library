@@ -46,11 +46,7 @@
 .specimen small { font-size: .85rem; color: var(--sage); }
 .specimen strong { font-size: clamp(1.4rem, 2.3vw, 2.4rem); letter-spacing: -.04em; }
 .guide-demo p { margin-top: .6em; color: var(--muted); }
-.guide-demo label, .guide-demo input { display: block; }
-.guide-demo input { width: 100%; max-width: 28rem; margin-top: .45rem; padding: .66rem .85rem; border: 1px solid var(--control-line); border-radius: .3rem; }
-.guide-demo input[aria-invalid="true"] { border: 2px solid var(--danger); }
 .guide-demo form, .guide-demo p:empty { margin: 0; }
-.guide-demo input ~ button { margin-top: 1.1rem; }
 .palette-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: .7rem; }
 .palette-grid i, .palette-grid strong, .palette-grid code { display: block; }
 .palette-grid i { height: 4.2rem; border-radius: .3rem; margin-bottom: .35rem; box-shadow: inset 0 0 0 1px #102b3f15; }
@@ -95,3 +91,7 @@
 .guide-example-source .code-sample { margin-top: .55rem; }
 .guide-section > p + .guide-demo { margin-top: .75rem; }
 .guide-demo .button:disabled { background: var(--line); color: var(--muted); cursor: default; transform: none; }
+.guide-subgroup { margin-top: .55rem; }
+.guide-subgroup > span { display: block; padding: .2rem .65rem; color: var(--field); font-size: .8rem; font-weight: 600; }
+.guide-card-group + .guide-card-group { margin-top: 2rem; }
+.guide-card-group h3 { margin-bottom: .8rem; font-size: 1.2rem; letter-spacing: -.02em; }

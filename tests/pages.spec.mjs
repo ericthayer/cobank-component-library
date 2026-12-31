@@ -1,15 +1,18 @@
-import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { guidePages } from '../src/public/forward-together/guide-catalog.mjs';
+import { expectAccessible } from './accessible.mjs';
 
 const routes = ['/', ...guidePages.map(page => page.href)];
-const wcagTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 for (const route of routes) {
   test(`${route} passes the axe WCAG 2.2 AA rules`, async ({ page }) => {
     await page.goto(route);
-    const { violations } = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
-    expect(violations.map(({ id, nodes }) => ({ id, targets: nodes.map(node => node.target.join(' ')) }))).toEqual([]);
+    await expectAccessible(page);
+    const tabs = page.locator('[data-guide-tabs] [role="tab"]');
+    for (let index = 1; index < await tabs.count(); index += 1) {
+      await tabs.nth(index).click();
+      await expectAccessible(page);
+    }
   });
 
   test(`${route} fits a 320px viewport`, async ({ page }) => {

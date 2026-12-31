@@ -1,5 +1,6 @@
 import './system-search.js';
 import { initExamples } from './examples/index.mjs';
+import { initTokenCopy } from './token-copy.mjs';
 
 const search = document.querySelector('system-search');
 document.querySelector('[data-search]').addEventListener('click', () => search.show());
@@ -10,3 +11,4 @@ document.addEventListener('keydown', event => {
   }
 });
 initExamples(document);
+initTokenCopy(document);
